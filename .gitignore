@@ -1,0 +1,21 @@
+# Entorno / secretos
+.env
+cookies.txt
+
+# Salidas del scraper
+*.csv
+*.xlsx
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
