@@ -6,7 +6,12 @@ cookies.txt
 *.csv
 *.xlsx
 
-# Python
+# Node
+node_modules/
+dist/
+src/generated/
+
+# Python (del scraper anterior)
 __pycache__/
 *.py[cod]
 *.egg-info/

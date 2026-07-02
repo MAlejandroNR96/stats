@@ -1,0 +1,40 @@
+name: Scrape Prode Ranking
+
+on:
+  schedule:
+    # Cada 6 horas, a las 06:00, 12:00, 18:00 y 00:00 UTC
+    # (= 08:00, 14:00, 20:00 y 02:00 hora de España importante en verano)
+    - cron: '0 0,6,12,18 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      PRODE_USER: ${{ secrets.PRODE_USER }}
+      PRODE_PASS: ${{ secrets.PRODE_PASS }}
+      PRODE_GROUP_URL: ${{ secrets.PRODE_GROUP_URL }}
+      PRODE_TLS_INSECURE: '0'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Run scrape job
+        run: npx tsx scripts/runScrape.ts
