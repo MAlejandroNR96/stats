@@ -22,7 +22,7 @@ Credenciales (en orden de prioridad):
 Uso:
     python scraper_blinkup5.py
     python scraper_blinkup5.py --date 03/07          # forzar fecha de la fila
-    python scraper_blinkup5.py --out porra_datos.xlsx
+    python scraper_blinkup5.py --out datos.xlsx
 """
 
 import argparse
@@ -187,7 +187,7 @@ def main():
 
     ap = argparse.ArgumentParser(description="Scraper Prode + actualizador xlsx")
     ap.add_argument("--url", default=DEFAULT_GROUP_URL, help="URL del grupo")
-    ap.add_argument("--out", default="porra_datos.xlsx", help="XLSX de salida")
+    ap.add_argument("--out", default="datos.xlsx", help="XLSX de salida")
     ap.add_argument("--user", default=os.environ.get("PRODE_USER", ""))
     ap.add_argument("--pass", dest="password", default=os.environ.get("PRODE_PASS", ""))
     ap.add_argument("--date", default="", help="Fecha DD/MM para la fila (default: ultimo partido)")
