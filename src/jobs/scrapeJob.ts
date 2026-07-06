@@ -25,10 +25,23 @@ export async function scrapeJob() {
   }
 
   // Fecha del snapshot = hoy (UTC, dia del partido)
-  const now = new Date();
+  /*const now = new Date();
   const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   const fecha = date.toISOString().slice(5, 10).replace('-', '/'); // "DD/MM"
-
+*/
+  const now = new Date();
+  
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Argentina/Buenos_Aires',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+  });
+  
+  const [year, month, day] = formatter.format(now).split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  const fecha = `${String(month).padStart(2, '0')}/${String(day).padStart(2, '0')}`;
+  
   let inserted = 0;
   let updated = 0;
 
